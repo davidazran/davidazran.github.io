@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM_FAILURE: DAVID_EZRAN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Assistant:wght@200;800&display=swap');
+
+        :root {
+            --error-red: #ff3e3e;
+            --system-green: #00ff41;
+            --glitch-blue: #00e5ff;
+            --bg-black: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-black);
+            color: var(--system-green);
+            font-family: 'VT323', monospace;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Overlay: CRT Scanlines */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 1000;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 2px); }
+            40% { transform: translate(-3px, -2px); }
+            60% { transform: translate(3px, 2px); }
+            80% { transform: translate(3px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .glitch-text:hover {
+            animation: glitch 0.2s infinite;
+            color: var(--glitch-blue);
+            text-shadow: 2px 0 var(--error-red), -2px 0 var(--system-green);
+        }
+
+        /* Layout */
+        .container { max-width: 900px; margin: 0 auto; padding: 50px 20px; }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 2px solid var(--system-green);
+        }
+
+        .sys-info { font-size: 1.2rem; margin-bottom: 10px; opacity: 0.7; }
+        
+        h1 {
+            font-size: 10vw;
+            line-height: 0.8;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 4px 4px var(--error-red);
+        }
+
+        /* Terminal Window Style */
+        .window {
+            border: 2px solid var(--system-green);
+            margin: 100px 0;
+            background: rgba(0, 255, 65, 0.05);
+            position: relative;
+            box-shadow: 10px 10px 0px var(--system-green);
+        }
+
+        .window-header {
+            background: var(--system-green);
+            color: black;
+            padding: 5px 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .window-body { padding: 30px; font-family: 'Assistant', sans-serif; }
+
+        .error-window {
+            border-color: var(--error-red);
+            color: var(--error-red);
+            box-shadow: 10px 10px 0px var(--error-red);
+            transform: rotate(-1deg);
+        }
+        .error-window .window-header { background: var(--error-red); }
+
+        h2 { font-size: 2.5rem; margin-bottom: 20px; font-family: 'VT323'; }
+        p { font-size: 1.4rem; line-height: 1.6; }
+
+        /* Scroll Effect */
+        .reveal {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Floating "Code" noise */
+        .code-noise {
+            position: fixed;
+            font-size: 10px;
+            color: rgba(0, 255, 65, 0.1);
+            z-index: -1;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        footer { text-align: center; padding: 100px 0; font-size: 1.5rem; opacity: 0.5; }
+
+    </style>
+</head>
+<body>
+
+    <div class="code-noise" style="top: 5%; left: 5%;">01010110 01001001 01010011 01001001 01001111 01001110</div>
+    <div class="code-noise" style="top: 40%; right: 2%;">ERROR_404_LIFE_NOT_FOUND</div>
+    <div class="code-noise" style="bottom: 10%; left: 10%;">RECOVERY_COMPLETED_v2.6</div>
+
+    <div class="container">
+        
+        <header>
+            <div class="sys-info">C:\USERS\DAVID_EZRAN\PROFILES\BIO_INIT... DONE</div>
+            <h1 class="glitch-text">DAVID_EZRAN</h1>
+            <p style="font-size: 2rem;">[ מוזיקאי . מפיק . שורד ]</p>
+            <div style="margin-top: 20px;">>>> SCROLL_TO_BOOT_NARRATIVE</div>
+        </header>
+
+        <section class="window reveal">
+            <div class="window-header">
+                <span>ARCHIVE_01: THE_VISION</span>
+                <span>[X]</span>
+            </div>
+            <div class="window-body">
+                <h2>החזון: תדרים גבוהים</h2>
+                <p>
+                    בתחילת הדרך, המערכת הוגדרה למטרה אחת: **כיבוש הבמה**. דוד עזראן לא ראה במוזיקה תחביב, אלא שפת אם. החזון היה להפוך למוזיקאי משפיע, כזה שמבין את ה-DNA של הצליל. הוא השקיע את כל המשאבים שלו בלימוד הפקה, פיתוח יכולות וירטואוזיות ובניית עולם מוזיקלי ייחודי. הכל עבד לפי התוכנית. המעבדים היו בשיא הכוח.
+                </p>
+            </div>
+        </section>
+
+        <section class="window error-window reveal">
+            <div class="window-header">
+                <span>FATAL_ERROR: SYSTEM_CRASH</span>
+                <span>[!]</span>
+            </div>
+            <div class="window-body">
+                <h2>קריסה: אפילפסיה</h2>
+                <p>
+                    בשיא הפעילות, התגלתה שגיאה קריטית בחומרה. **אפילפסיה**. המערכת נכנסה ללופ של קריסות (אשפוזים). בתי החולים הפכו למסך הכחול של דוד. במשך זמן רב, היצירה הופסקה. הכלים שתקו, האורות באולפן כבו, והמיקוד עבר לניסיון נואש לשחזר את הקבצים של החיים עצמם. זה היה נראה כמו סוף פסוק עבור הדיסק הקשיח של החלומות שלו.
+                </p>
+            </div>
+        </section>
+
+        <section class="window reveal" style="border-color: var(--glitch-blue); box-shadow: 10px 10px 0px var(--glitch-blue);">
+            <div class="window-header" style="background: var(--glitch-blue);">
+                <span>REBOOT_SUCCESS: STUDIO_UPGRADE</span>
+                <span>[OK]</span>
+            </div>
+            <div class="window-body">
+                <h2 style="color: var(--glitch-blue);">התקומה: אולפן 2.0</h2>
+                <p>
+                    לאחר תהליך שחזור נתונים ארוך ומפרך, ברוך השם, המערכת עלתה מחדש בגרסה חזקה יותר. דוד עזראן לא רק חזר – הוא עבר שדרוג (Upgrade). היום, הוא מתעל את כל הניסיון והרגש שלו אל **עבודת האולפן**. הוא מפיק, מעבד ויוצר סאונד בדיוק של מנתח. העבר שלו הוא לא "באג", הוא ה"פיצ'ר" שהופך את המוזיקה שלו לעמוקה ואמיתית יותר מכל אחד אחר.
+                </p>
+                <div style="margin-top: 20px; font-family: monospace;">
+                    > MIXING: 100%<br>
+                    > MASTERING: 100%<br>
+                    > CREATIVITY: UNLIMITED
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p class="glitch-text">TERMINATE SESSION? (Y/N)</p>
+            <p style="font-size: 0.8rem; margin-top: 20px;">© 2026_DAVID_EZRAN_SOUND_ARCHITECT</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Special effect for error window
+                    if (entry.target.classList.contains('error-window')) {
+                        document.body.style.backgroundColor = '#1a0505';
+                        setTimeout(() => document.body.style.backgroundColor = '#0a0a0a', 200);
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Random Glitch on Mouse Move
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.98) {
+                document.body.style.filter = 'invert(1)';
+                setTimeout(() => document.body.style.filter = 'none', 50);
+            }
+        });
+    </script>
+</body>
+</html>
